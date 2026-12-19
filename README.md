@@ -29,3 +29,5 @@ https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS
    `sudo -n -l 2>/dev/null`
    Visar vad användaren får köra med sudo utan lösenord. Farliga sudo-regler är en
    vanlig väg till root.
+
+Commits i detta repo är signerade med en SSH-nyckel.
