@@ -42,6 +42,26 @@ who                           | tee -a "$UT"
 echo "--- 11. Antal processer ---" | tee -a "$UT"
 ps aux | wc -l                | tee -a "$UT"
 
+# ---------------------------------------------------------------
+# Säkerhetskontroller inspirerade av LinPEAS (PEASS-ng)
+# Källa: https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS
+# ---------------------------------------------------------------
+
+# 12. SUID-filer (filer som körs med ägarens rättigheter, ofta root)
+# Hämtat från linpeas.sh, rad ca 23657:
+#   suids_files=$(find $ROOT_FOLDER -perm -4000 -type f ! -path "/dev/*" 2>/dev/null)
+# Min version använder / som sökväg i stället för variabeln $ROOT_FOLDER.
+echo "--- 12. SUID-filer (LinPEAS) ---" | tee -a "$UT"
+find / -perm -4000 -type f ! -path "/dev/*" 2>/dev/null | tee -a "$UT"
+
+# 13. Sudo-rättigheter för nuvarande användare
+# Hämtat från linpeas.sh, rad ca 16293:
+#   sudo_l_output=$(sudo -n -l 2>/dev/null)
+# -n gör att sudo aldrig frågar efter lösenord, så scriptet hänger sig inte.
+echo "--- 13. Sudo-rättigheter (LinPEAS) ---" | tee -a "$UT"
+if ! sudo -n -l 2>/dev/null | tee -a "$UT" | grep -q .; then
+    echo "Inga sudo-rättigheter utan lösenord" | tee -a "$UT"
+fi
+
 echo ""
 echo "Klart! Resultatet sparades i $UT"
-
