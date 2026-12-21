@@ -1,1 +1,3 @@
-*.txt
+# Externt verktyg (LinPEAS), hör inte till inlämningen och innehåller
+# systeminformation som inte ska vara publik
+/linpeas/
