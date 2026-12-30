@@ -10,6 +10,9 @@
 - [`2-mini-hash/`](2-mini-hash/) – Python- och Bash-script för att
   generera och knäcka MD5-hashar med Hashcat, samt undersöka
   begränsningarna hos rainbow tables.
+- [`3-mini-edr/`](3-mini-edr/) – testar Windows Defenders
+  detektion av EICAR-testsignaturen och verifierar händelser
+  i Defender-loggen.
 
 Se README.md i respektive mapp för detaljer, password policy och
 instruktioner för hur skripten körs.
