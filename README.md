@@ -14,5 +14,10 @@
   detektion av EICAR-testsignaturen och verifierar händelser
   i Defender-loggen.
 
+## Bonusuppgifter
+
+- Övning 1: SUID- och sudo-kontroll från LinPEAS samt signerade commits med SSH-nyckel.
+- Övning 2: SSM-utmaningen Pin2 och ordlisteattack mot yescrypt med John the Ripper.
+- Övning 3: Hash-uppslag mot VirusTotals API och CI-pipeline med ClamAV i GitHub Actions.
 Se README.md i respektive mapp för detaljer, password policy och
 instruktioner för hur skripten körs.
